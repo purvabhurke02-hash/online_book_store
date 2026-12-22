@@ -82,3 +82,7 @@ To develop practical SQL skills and demonstrate how relational databases can be 
 **Purva Pravin Bhurke**
 
 GitHub: [purvabhurke02-hash](https://github.com/purvabhurke02-hash)
+
+certificate: 
+<img width="2000" height="1414" alt="SQL_Certificate" src="https://github.com/user-attachments/assets/7b8b4260-51b7-46e1-8f22-305415968b33" />
+
