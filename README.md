@@ -83,5 +83,5 @@ This project answers questions such as:
 ## 👨‍💻 Author
 Purva Bhurke
 
-GitHub: [Omallikatti](https://github.com/Omallikatti)
+GitHub: purvabhurke02-Hash 
 
