@@ -1,11 +1,24 @@
--- Create Database
+-- =====================================================
+-- ONLINE BOOKSTORE DATABASE PROJECT
+-- Database: PostgreSQL
+-- Tool: pgAdmin 4
+-- =====================================================
+
+-- STEP 1: CREATE DATABASE
 CREATE DATABASE OnlineBookstore;
 
--- Switch to the database
-\c OnlineBookstore;
 
--- Create Tables
+-- STEP 2: CREATE TABLES
+-- Run the following statements after connecting
+-- to the OnlineBookstore database.
+
+-- Drop existing tables
+DROP TABLE IF EXISTS Orders;
+DROP TABLE IF EXISTS Customers;
 DROP TABLE IF EXISTS Books;
+
+
+-- Create Books table
 CREATE TABLE Books (
     Book_ID SERIAL PRIMARY KEY,
     Title VARCHAR(100),
@@ -15,16 +28,20 @@ CREATE TABLE Books (
     Price NUMERIC(10, 2),
     Stock INT
 );
-DROP TABLE IF EXI customers;
+
+
+-- Create Customers table
 CREATE TABLE Customers (
     Customer_ID SERIAL PRIMARY KEY,
-    Name VARCHAR(150),
-    Email VARCHAR(150),
+    Name VARCHAR(100),
+    Email VARCHAR(100),
     Phone VARCHAR(15),
     City VARCHAR(50),
     Country VARCHAR(150)
 );
-DROP TABLE IF EXISTS orders;
+
+
+-- Create Orders table
 CREATE TABLE Orders (
     Order_ID SERIAL PRIMARY KEY,
     Customer_ID INT REFERENCES Customers(Customer_ID),
@@ -34,155 +51,188 @@ CREATE TABLE Orders (
     Total_Amount NUMERIC(10, 2)
 );
 
+
+-- STEP 3: VIEW TABLES
 SELECT * FROM Books;
 SELECT * FROM Customers;
 SELECT * FROM Orders;
 
 
--- Import Data into Books Table
-COPY Books(Book_ID, Title, Author, Genre, Published_Year, Price, Stock) 
-FROM '‪‪C:\Users\purva\OneDrive\Desktop\SQL_EXCEL\Books.csv' 
-CSV HEADER;
-
--- Import Data into Customers Table
-COPY Customers(Customer_ID, Name, Email, Phone, City, Country) 
-FROM '‪C:\Users\purva\OneDrive\Desktop\SQL_EXCEL\Customers.csv' 
-CSV HEADER;
-
--- Import Data into Orders Table
-COPY Orders(Order_ID, Customer_ID, Book_ID, Order_Date, Quantity, Total_Amount) 
-FROM '‪C:\Users\purva\OneDrive\Desktop\SQL_EXCEL\Orders.csv' 
-CSV HEADER;
+-- STEP 4: IMPORT DATA
+-- Import Books.csv into Books table.
+-- Import Customers.csv into Customers table.
+-- Import Orders.csv into Orders table.
+-- Use pgAdmin Import/Export Data or psql \copy.
+-- CSV files are available in the Dataset folder.
 
 
--- 1) Retrieve all books in the "Fiction" genre:
+-- =====================================================
+-- BASIC SQL QUERIES
+-- =====================================================
 
-SELECT * FROM Books 
-WHERE Genre='Fiction';
-
--- 2) Find books published after the year 1950:
-SELECT * FROM Books
-WHERE published_year > 1950;
-
--- 3) List all customers from the Canada:
-SELECT * FROM Customers
-WHERE country = 'Canada';
+-- 1. Retrieve all books in the Fiction genre
+SELECT *
+FROM Books
+WHERE Genre = 'Fiction';
 
 
--- 4) Show orders placed in November 2023:
-SELECT * FROM Orders
-WHERE order_date BETWEEN '2023-11-01' AND '2023-11-30' ;
-
--- 5) Retrieve the total stock of books available:
-SELECT SUM(stock) AS total_stock 
-FROM BOOKS;
-
--- 6) Find the details of the most expensive book:
-SELECT * FROM BOOKS 
-ORDER BY PRICE DESC LIMIT 1;
-
--- 7) Show all customers who ordered more than 1 quantity of a book:
-SELECT * FROM ORDERS
-WHERE QUANTITY > 1;
-
--- 8) Retrieve all orders where the total amount exceeds $20:
-SELECT * FROM ORDERS
-WHERE TOTAL_AMOUNT > 20;
-
--- 9) List all genres available in the Books table:
-SELECT DISTINCT GENRE FROM BOOKS;
-
--- 10) Find the book with the lowest stock:
-SELECT * FROM BOOKS 
-ORDER BY STOCK ASC LIMIT 1;
+-- 2. Find books published after the year 1950
+SELECT *
+FROM Books
+WHERE Published_Year > 1950;
 
 
--- 11) Calculate the total revenue generated from all orders:
-SELECT SUM(TOTAL_AMOUNT) AS TOTAL_REVANUE 
-FROM ORDERS;
-
--- Advance Questions : 
-
--- 1) Retrieve the total number of books sold for each genre:
-SELECT * FROM ORDERS;
-
-SELECT b.genre, SUM(o.quantity) AS total_book_sold 
-FROM orders o
-JOIN books b 
-ON o.book_id = b.book_id
-GROUP BY b.genre;
-
--- 2) Find the average price of books in the "Fantasy" genre:
-SELECT * FROM BOOKS;
-
-SELECT AVG(price) AS avg_price 
-FROM BOOKS
-WHERE GENRE = 'Fantasy';
-
--- 3) List customers who have placed at least 2 orders:
-SELECT * FROM ORDERS;
-SELECT * FROM CUSTOMERS;
- 
-SELECT customer_id, COUNT(order_id) AS ORDER_COUNT
-FROM ORDERS
-GROUP BY customer_id
-HAVING COUNT(Order_id) >=2;
-
-SELECT o.customer_id,c.name, COUNT(o.order_id) AS ORDER_COUNT
-FROM ORDERS o
-JOIN customers c 
-ON o.customer_id = c.customer_id
-GROUP BY o.customer_id, c.name
-HAVING COUNT(Order_id) >=2;
-
--- 4) Find the most frequently ordered book:
-SELECT book_id, COUNT(order_id) AS ORDER_COUNT
-FROM ORDERS
-GROUP BY BOOK_ID
-ORDER BY ORDER_COUNT DESC LIMIT 1;
-
--- 5) Show the top 3 most expensive books of 'Fantasy' Genre :
-SELECT *FROM BOOKS
-WHERE genre = 'Fantasy'
-ORDER BY price DESC LIMIT 3;
+-- 3. List all customers from Canada
+SELECT *
+FROM Customers
+WHERE Country = 'Canada';
 
 
--- 6) Retrieve the total quantity of books sold by each author:
-SELECT b.author, SUM(o.quantity) AS totsl_books_sold
-FROM orders o
-JOIN books b
-ON o.book_id = b.book_id
-GROUP BY b.author;
+-- 4. Show orders placed in November 2023
+SELECT *
+FROM Orders
+WHERE Order_Date BETWEEN '2023-11-01' AND '2023-11-30';
 
 
--- 7) List the cities where customers who spent over $30 are located:
-SELECT DISTINCT c.city, total_amount
-FROM orders o
-JOIN customers c 
-ON o.customer_id = c.customer_id
-WHERE o.total_amount > 30;
-
--- 8) Find the customer who spent the most on orders:
-SELECT c.customer_id, c.name, SUM(o.total_amount) AS total_spent
-FROM orders o
-JOIN customers c ON o.customer_id = c.customer_id
-GROUP BY c.customer_id, c.name
-ORDER BY total_spent DESC LIMIT 1;
-
---9) Calculate the stock remaining after fulfilling all orders:
-SELECT b.book_id, b.title, b.stock, COALESCE(SUM(quantity),0) AS order_quantity,       
-		b.stock -  COALESCE(SUM(quantity),0) AS Remaining_quantity
-FROM books b
-LEFT JOIN orders o
-ON o.book_id = b.book_id
-GROUP BY B.BOOK_ID 
-ORDER BY b.book_id ;
+-- 5. Retrieve the total stock of books available
+SELECT SUM(Stock) AS Total_Stock
+FROM Books;
 
 
+-- 6. Find the details of the most expensive book
+SELECT *
+FROM Books
+ORDER BY Price DESC
+LIMIT 1;
 
 
+-- 7. Show all orders with more than one book quantity
+SELECT *
+FROM Orders
+WHERE Quantity > 1;
 
 
+-- 8. Retrieve all orders where the total amount exceeds $20
+SELECT *
+FROM Orders
+WHERE Total_Amount > 20;
 
 
+-- 9. List all available genres
+SELECT DISTINCT Genre
+FROM Books;
 
+
+-- 10. Find the book with the lowest stock
+SELECT *
+FROM Books
+ORDER BY Stock ASC
+LIMIT 1;
+
+
+-- 11. Calculate the revenue generated by orders
+SELECT SUM(Total_Amount) AS Total_Revenue
+FROM Orders;
+
+
+-- =====================================================
+-- ADVANCED SQL QUERIES
+-- =====================================================
+
+-- 1. Retrieve the total number of books sold for each genre
+SELECT
+    B.Genre,
+    SUM(O.Quantity) AS Total_Books_Sold
+FROM Orders O
+JOIN Books B
+    ON O.Book_ID = B.Book_ID
+GROUP BY B.Genre;
+
+
+-- 2. Find the average price of books in the Fantasy genre
+SELECT AVG(Price) AS Average_Price
+FROM Books
+WHERE Genre = 'Fantasy';
+
+
+-- 3. List customers who have placed at least two orders
+SELECT
+    Customer_ID,
+    COUNT(Order_ID) AS Order_Count
+FROM Orders
+GROUP BY Customer_ID
+HAVING COUNT(Order_ID) >= 2;
+
+
+-- 4. Find the most frequently ordered book
+SELECT
+    O.Book_ID,
+    B.Title,
+    COUNT(O.Order_ID) AS Order_Count
+FROM Orders O
+JOIN Books B
+    ON O.Book_ID = B.Book_ID
+GROUP BY O.Book_ID, B.Title
+ORDER BY Order_Count DESC
+LIMIT 1;
+
+
+-- 5. Show the top 3 most expensive books of Fantasy genre
+SELECT *
+FROM Books
+WHERE Genre = 'Fantasy'
+ORDER BY Price DESC
+LIMIT 3;
+
+
+-- 6. Retrieve the total quantity of books sold by each author
+SELECT
+    B.Author,
+    SUM(O.Quantity) AS Total_Books_Sold
+FROM Orders O
+JOIN Books B
+    ON O.Book_ID = B.Book_ID
+GROUP BY B.Author;
+
+
+-- 7. List the cities where customers who spent over $30 are located
+SELECT DISTINCT
+    C.City
+FROM Orders O
+JOIN Customers C
+    ON O.Customer_ID = C.Customer_ID
+WHERE O.Total_Amount > 30;
+
+
+-- 8. Find the top 3 customers who spent the most on orders
+SELECT
+    C.Customer_ID,
+    C.Name,
+    SUM(O.Total_Amount) AS Total_Spent
+FROM Orders O
+JOIN Customers C
+    ON O.Customer_ID = C.Customer_ID
+GROUP BY C.Customer_ID, C.Name
+ORDER BY Total_Spent DESC
+LIMIT 3;
+
+
+-- 9. Calculate the stock remaining after fulfilling all orders
+SELECT
+    B.Book_ID,
+    B.Title,
+    B.Stock,
+    COALESCE(SUM(O.Quantity), 0) AS Order_Quantity,
+    B.Stock - COALESCE(SUM(O.Quantity), 0) AS Remaining_Quantity
+FROM Books B
+LEFT JOIN Orders O
+    ON B.Book_ID = O.Book_ID
+GROUP BY
+    B.Book_ID,
+    B.Title,
+    B.Stock;
+
+
+-- =====================================================
+-- END OF ONLINE BOOKSTORE SQL PROJECT
+-- =====================================================
