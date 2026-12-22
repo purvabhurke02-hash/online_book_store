@@ -1,21 +1,28 @@
 # 📚 Online Bookstore SQL Project
 
 ## 📌 Project Overview
-This project focuses on managing and analyzing an Online Bookstore database using PostgreSQL. It contains information about books, customers, and orders.
-
-The objective is to practice SQL queries and analyze bookstore data to generate useful business insights.
+This project focuses on managing and analyzing an Online Bookstore database using PostgreSQL. It demonstrates practical SQL skills through database creation, data management, joins, aggregations, and business analysis.
 
 ## 🛠️ Technologies Used
 - PostgreSQL
 - pgAdmin 4
 - SQL
+- CSV datasets
 
-## 🗂️ Database Structure
+## 📂 Project Structure
+```text
+online_bookstore/
+├── datasets/
+│   ├── Books.csv
+│   ├── Customers.csv
+│   └── Orders.csv
+├── README.md
+└── project.sql
+```
 
-The database consists of three main tables:
+## 🗄️ Database Tables
 
-### 1. Books
-Contains information about books.
+**1. Books**
 - Book_ID
 - Title
 - Author
@@ -24,8 +31,7 @@ Contains information about books.
 - Price
 - Stock
 
-### 2. Customers
-Contains customer information.
+**2. Customers**
 - Customer_ID
 - Name
 - Email
@@ -33,8 +39,7 @@ Contains customer information.
 - City
 - Country
 
-### 3. Orders
-Contains customer order information.
+**3. Orders**
 - Order_ID
 - Customer_ID
 - Book_ID
@@ -42,46 +47,38 @@ Contains customer order information.
 - Quantity
 - Total_Amount
 
-## 📊 SQL Concepts Covered
-- Database and Table Creation
-- Data Import using CSV
-- SELECT and WHERE
-- ORDER BY and LIMIT
-- Aggregate Functions (SUM, AVG, COUNT)
+## 📊 SQL Concepts Practiced
+- CREATE DATABASE and CREATE TABLE
+- SELECT, WHERE and ORDER BY
+- Aggregate functions (SUM, AVG, COUNT)
 - GROUP BY and HAVING
 - INNER JOIN and LEFT JOIN
-- DISTINCT
+- Subqueries and DISTINCT
 - COALESCE
-- Subqueries
+- LIMIT
 
-## 📁 Project Files
+## 🔍 Business Questions Answered
+1. Retrieve books by genre.
+2. Find books published after 1950.
+3. Identify customers from Canada.
+4. Calculate total bookstore revenue.
+5. Find the most expensive books.
+6. Identify frequently ordered books.
+7. Calculate total books sold by genre.
+8. Find the customer who spent the most.
+9. Calculate remaining book stock after orders.
 
-| File | Description |
-|---|---|
-| online_bookstore.sql | SQL queries and database structure |
-| Books.csv | Books dataset |
-| Customers.csv | Customers dataset |
-| Orders.csv | Orders dataset |
-
-## 🎯 Project Analysis
-This project answers questions such as:
-- Which books belong to the Fiction genre?
-- What is the total stock available?
-- Which books are the most expensive?
-- What is the total revenue generated?
-- Which customers have placed multiple orders?
-- Which authors have sold the most books?
-- Who are the top spending customers?
-
-## 🚀 How to Run the Project
+## ▶️ How to Run the Project
 1. Install PostgreSQL and pgAdmin 4.
 2. Create the OnlineBookstore database.
-3. Open the SQL file in pgAdmin 4.
-4. Import the Books, Customers, and Orders CSV datasets.
-5. Execute the SQL queries to explore the data.
+3. Open the SQL script in pgAdmin Query Tool.
+4. Import the three CSV datasets into their respective tables.
+5. Execute the SQL queries to explore the results.
 
-## 👨‍💻 Author
-Purva Bhurke
+## 🎯 Project Objective
+To develop practical SQL skills and demonstrate how relational databases can be used to analyze bookstore operations and sales data.
 
-GitHub: purvabhurke02-Hash 
+## 👩‍💻 Author
+**Purva Pravin Bhurke**
 
+GitHub: [purvabhurke02-hash](https://github.com/purvabhurke02-hash)
